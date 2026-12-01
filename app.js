@@ -1,6 +1,6 @@
 const map = L.map('map').setView([6.4485, 2.3556], 12);
- 
-// Fonds de carte
+
+// Fond 1 : plan OpenStreetMap
 const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
   attribution: '&copy; OpenStreetMap contributors'
