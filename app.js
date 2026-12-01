@@ -5,7 +5,7 @@ const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
   attribution: '&copy; OpenStreetMap contributors'
 }).addTo(map);
- 
+
 // Fond 2 : image satellite Esri
 const satellite = L.tileLayer(
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
@@ -20,7 +20,6 @@ L.control.layers({
   'Plan': osm,
   'Satellite': satellite
 }).addTo(map);
- 
 // Légende
 const legende = L.control({ position: 'bottomright' });
 legende.onAdd = () => {
