@@ -42,7 +42,7 @@ fetch('data/points.geojson')
       onEachFeature: (f, layer) => layer.bindPopup(f.properties.nom)
     }).addTo(map);
   });
-fetch('data/Communes.geojson')
+fetch('data/Communes')
   .then(r => {
     if (!r.ok) throw new Error('Fichier introuvable : ' + r.status);
     return r.json();
