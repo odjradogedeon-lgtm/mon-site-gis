@@ -29,6 +29,13 @@ document.getElementById('btn-entrer').onclick = () => accueil.classList.add('cac
 document.getElementById('btn-info').onclick = () => accueil.classList.remove('cache');
  
 // ... votre code fetch(...) ici, inchangé ...
+fetch('data/points.geojson')
+  .then(r => r.json())
+  .then(data => {
+    L.geoJSON(data, {
+      onEachFeature: (f, layer) => layer.bindPopup(f.properties.nom)
+    }).addTo(map);
+  });
 
 
 
