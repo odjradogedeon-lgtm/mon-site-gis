@@ -42,3 +42,22 @@ fetch('data/points.geojson')
       onEachFeature: (f, layer) => layer.bindPopup(f.properties.nom)
     }).addTo(map);
   });
+fetch('data/Communes')
+  .then(r => {
+    if (!r.ok) throw new Error('Fichier introuvable : ' + r.status);
+    return r.json();
+  })
+  .then(data => {
+    console.log("Nombre d'entités :", data.features.length);
+    const couche = L.geoJSON(data, {
+      style: { color: '#2c7fb8', weight: 2, fillOpacity: 0.3 },
+      onEachFeature: (f, layer) => {
+        const infos = Object.entries(f.properties)
+          .map(([k, v]) => `<b>${k}</b> : ${v}`)
+          .join('<br>');
+        layer.bindPopup(infos);
+      }
+    }).addTo(map);
+    map.fitBounds(couche.getBounds());
+  })
+  .catch(err => console.error('Erreur :', err));
